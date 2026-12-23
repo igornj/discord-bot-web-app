@@ -1,6 +1,16 @@
 node_modules
 .env
+.env.local
+.env.*.local
+.next
+out
+coverage
+playwright-report
+test-results
 uploads
 Backups
 functions
 aws keys
+next-env.d.ts
+upperbase-index-report.json
+*.tsbuildinfo
