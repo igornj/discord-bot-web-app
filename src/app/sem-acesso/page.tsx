@@ -71,12 +71,12 @@ const LinkButton = styled(Link)`
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-accent-contrast);
   font-size: 14px;
   font-weight: 600;
 
   &:hover {
-    background: #000;
+    background: var(--color-accent-hover);
   }
 `;
 

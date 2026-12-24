@@ -60,10 +60,12 @@ const CancelButton = styled(ButtonBase)`
 const ConfirmButton = styled(ButtonBase)<{ $danger: boolean }>`
   border: 1px solid transparent;
   background: ${({ $danger }) => ($danger ? 'var(--color-danger)' : 'var(--color-accent)')};
-  color: #fff;
+  color: ${({ $danger }) =>
+    $danger ? 'var(--color-on-danger)' : 'var(--color-accent-contrast)'};
 
   &:hover:not(:disabled) {
-    background: ${({ $danger }) => ($danger ? '#a51f1f' : '#000')};
+    background: ${({ $danger }) =>
+      $danger ? 'var(--color-danger-hover)' : 'var(--color-accent-hover)'};
   }
 `;
 
@@ -71,8 +73,8 @@ const Spinner = styled.span`
   width: 14px;
   height: 14px;
   margin-right: 8px;
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  border-top-color: #fff;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
   border-radius: 50%;
   animation: spin 700ms linear infinite;
 

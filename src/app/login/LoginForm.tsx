@@ -40,7 +40,7 @@ const Button = styled.button`
 
 const ErrorText = styled.p`
   margin-top: 14px;
-  color: var(--color-danger);
+  color: var(--color-danger-text);
   font-size: 13px;
   text-align: center;
 `;

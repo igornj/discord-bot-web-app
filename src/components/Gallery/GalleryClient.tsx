@@ -75,7 +75,7 @@ const StateCard = styled.section`
   padding: 64px 24px;
   border-radius: var(--radius-lg);
   border: 1px dashed var(--color-border);
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--color-surface-translucent);
   text-align: center;
 `;
 
@@ -114,14 +114,14 @@ const ActionButton = styled.button<{ $primary?: boolean }>`
   border-radius: var(--radius-pill);
   border: 1px solid ${({ $primary }) => ($primary ? 'transparent' : 'var(--color-border)')};
   background: ${({ $primary }) => ($primary ? 'var(--color-accent)' : 'var(--color-surface)')};
-  color: ${({ $primary }) => ($primary ? '#fff' : 'var(--color-text)')};
+  color: ${({ $primary }) => ($primary ? 'var(--color-accent-contrast)' : 'var(--color-text)')};
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: background 140ms ease, opacity 140ms ease;
 
   &:hover:not(:disabled) {
-    background: ${({ $primary }) => ($primary ? '#000' : 'var(--color-bg)')};
+    background: ${({ $primary }) => ($primary ? 'var(--color-accent-hover)' : 'var(--color-bg)')};
   }
 
   &:disabled {
@@ -146,7 +146,7 @@ const InlineError = styled.div`
   padding: 12px 16px;
   border-radius: 12px;
   background: var(--color-danger-bg);
-  color: var(--color-danger);
+  color: var(--color-danger-text);
   font-size: 13.5px;
 `;
 

@@ -66,7 +66,7 @@ const Media = styled.div`
   aspect-ratio: 1;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: #e9e9ed;
+  background: var(--color-thumb-bg);
   box-shadow: var(--shadow-sm);
 `;
 
@@ -93,15 +93,15 @@ const OpenButton = styled.button<{ $selected: boolean }>`
   }
 
   &:hover::after {
-    background: rgba(0, 0, 0, 0.06);
+    background: var(--color-hover-tint);
   }
 
   ${({ $selected }) =>
     $selected &&
     `
     &::after {
-      box-shadow: inset 0 0 0 3px #0a66ff;
-      background: rgba(10, 102, 255, 0.08);
+      box-shadow: inset 0 0 0 3px var(--color-selection-ring);
+      background: var(--color-selection-tint);
     }
   `}
 `;
@@ -123,7 +123,12 @@ const ThumbFallback = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(110deg, #e6e6eb 30%, #f2f2f5 50%, #e6e6eb 70%);
+  background: linear-gradient(
+    110deg,
+    var(--color-skeleton-base) 30%,
+    var(--color-skeleton-highlight) 50%,
+    var(--color-skeleton-base) 70%
+  );
   background-size: 200% 100%;
   animation: ${shimmer} 1.4s linear infinite;
   color: var(--color-text-tertiary);
@@ -142,8 +147,11 @@ const SelectIndicator = styled.span<{ $selected: boolean; $visible: boolean }>`
   display: ${({ $visible }) => ($visible ? 'flex' : 'none')};
   align-items: center;
   justify-content: center;
-  border: 2px solid ${({ $selected }) => ($selected ? '#0a66ff' : 'rgba(255, 255, 255, 0.92)')};
-  background: ${({ $selected }) => ($selected ? '#0a66ff' : 'rgba(0, 0, 0, 0.22)')};
+  border: 2px solid
+    ${({ $selected }) =>
+      $selected ? 'var(--color-selection-ring)' : 'rgba(255, 255, 255, 0.92)'};
+  background: ${({ $selected }) =>
+    $selected ? 'var(--color-selection-ring)' : 'rgba(0, 0, 0, 0.22)'};
   color: #fff;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
   pointer-events: none;
@@ -161,8 +169,8 @@ const DeleteButton = styled.button`
   justify-content: center;
   border: 0;
   border-radius: 50%;
-  background: rgba(20, 20, 24, 0.62);
-  color: #fff;
+  background: var(--color-danger);
+  color: var(--color-on-danger);
   cursor: pointer;
   opacity: 0;
   transition: opacity 140ms ease, background 140ms ease;
@@ -170,7 +178,7 @@ const DeleteButton = styled.button`
 
   &:hover,
   &:focus-visible {
-    background: rgba(198, 40, 40, 0.9);
+    background: var(--color-danger-hover);
   }
 
   ${Card}:hover &,

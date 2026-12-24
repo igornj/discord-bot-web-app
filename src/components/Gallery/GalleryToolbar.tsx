@@ -15,11 +15,11 @@ const Banner = styled.div<{ $tone: 'warning' | 'full' }>`
   border-radius: 12px;
   border: 1px solid
     ${({ $tone }) =>
-      $tone === 'full' ? 'rgba(198, 40, 40, 0.25)' : 'rgba(154, 103, 0, 0.22)'};
+      $tone === 'full' ? 'var(--color-danger-border)' : 'var(--color-warning-border)'};
   background: ${({ $tone }) =>
     $tone === 'full' ? 'var(--color-danger-bg)' : 'var(--color-warning-bg)'};
   color: ${({ $tone }) =>
-    $tone === 'full' ? 'var(--color-danger)' : 'var(--color-warning)'};
+    $tone === 'full' ? 'var(--color-danger-text)' : 'var(--color-warning)'};
   font-size: 13.5px;
   line-height: 1.5;
 
@@ -74,9 +74,12 @@ const Bar = styled.div<{ $active: boolean }>`
   min-height: 46px;
   padding: 8px 12px;
   margin-bottom: 18px;
-  border: 1px solid ${({ $active }) => ($active ? 'rgba(10, 102, 255, 0.25)' : 'var(--color-border-soft)')};
+  border: 1px solid
+    ${({ $active }) =>
+      $active ? 'var(--color-secondary-border)' : 'var(--color-border-soft)'};
   border-radius: 14px;
-  background: ${({ $active }) => ($active ? '#f0f5ff' : 'rgba(255, 255, 255, 0.72)')};
+  background: ${({ $active }) =>
+    $active ? 'var(--color-secondary-soft)' : 'var(--color-surface-translucent)'};
 `;
 
 const Group = styled.div`
@@ -104,7 +107,11 @@ const PillButton = styled.button<{ $primary?: boolean; $subtle?: boolean }>`
       $primary ? 'transparent' : $subtle ? 'transparent' : 'var(--color-border)'};
   background: ${({ $primary }) => ($primary ? 'var(--color-accent)' : 'var(--color-surface)')};
   color: ${({ $primary, $subtle }) =>
-    $primary ? '#fff' : $subtle ? 'var(--color-text-secondary)' : 'var(--color-text)'};
+    $primary
+      ? 'var(--color-accent-contrast)'
+      : $subtle
+        ? 'var(--color-text-secondary)'
+        : 'var(--color-text)'};
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -112,7 +119,11 @@ const PillButton = styled.button<{ $primary?: boolean; $subtle?: boolean }>`
 
   &:hover:not(:disabled) {
     background: ${({ $primary, $subtle }) =>
-      $primary ? '#000' : $subtle ? 'rgba(0, 0, 0, 0.05)' : 'var(--color-bg)'};
+      $primary
+        ? 'var(--color-accent-hover)'
+        : $subtle
+          ? 'var(--color-hover-tint)'
+          : 'var(--color-bg)'};
     color: ${({ $subtle }) => ($subtle ? 'var(--color-text)' : undefined)};
   }
 
@@ -144,7 +155,7 @@ export function GalleryToolbar({
       {selectionMode ? (
         <>
           <Group>
-            <FiCheck size={16} color="#0a66ff" aria-hidden="true" />
+            <FiCheck size={16} color="var(--color-secondary-text)" aria-hidden="true" />
             <Text aria-live="polite">
               {selectedCount === 0
                 ? 'Selecione imagens para baixar em ZIP'

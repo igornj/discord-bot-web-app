@@ -61,11 +61,11 @@ const Notice = styled.div<{ $tone: 'warning' | 'full' }>`
   border-radius: 10px;
   border: 1px solid
     ${({ $tone }) =>
-      $tone === 'full' ? 'rgba(198, 40, 40, 0.25)' : 'rgba(154, 103, 0, 0.22)'};
+      $tone === 'full' ? 'var(--color-danger-border)' : 'var(--color-warning-border)'};
   background: ${({ $tone }) =>
     $tone === 'full' ? 'var(--color-danger-bg)' : 'var(--color-warning-bg)'};
   color: ${({ $tone }) =>
-    $tone === 'full' ? 'var(--color-danger)' : 'var(--color-warning)'};
+    $tone === 'full' ? 'var(--color-danger-text)' : 'var(--color-warning)'};
   font-size: 13px;
   line-height: 1.45;
 
@@ -88,10 +88,14 @@ const DropZone = styled.label<{ $dragging: boolean; $disabled: boolean }>`
       $disabled
         ? 'var(--color-border)'
         : $dragging
-          ? '#0a66ff'
-          : 'rgba(0, 0, 0, 0.22)'};
+          ? 'var(--color-secondary-border)'
+          : 'var(--color-border)'};
   background: ${({ $dragging, $disabled }) =>
-    $disabled ? 'var(--color-bg)' : $dragging ? '#eef4ff' : 'rgba(245, 245, 247, 0.7)'};
+    $disabled
+      ? 'var(--color-bg)'
+      : $dragging
+        ? 'var(--color-secondary-soft)'
+        : 'var(--color-bg)'};
   color: ${({ $disabled }) => ($disabled ? 'var(--color-text-tertiary)' : 'var(--color-text)')};
   text-align: center;
   cursor: ${({ $disabled }) => ($disabled ? 'not-allowed' : 'pointer')};
@@ -175,7 +179,7 @@ const FileBadge = styled.span<{ $error: boolean }>`
   border-radius: 9px;
   background: ${({ $error }) =>
     $error ? 'var(--color-danger-bg)' : 'var(--color-surface-muted)'};
-  color: ${({ $error }) => ($error ? 'var(--color-danger)' : 'var(--color-text-secondary)')};
+  color: ${({ $error }) => ($error ? 'var(--color-danger-text)' : 'var(--color-text-secondary)')};
 `;
 
 const ItemBody = styled.div`
@@ -212,9 +216,9 @@ const StatusLine = styled.div<{ $tone: 'muted' | 'ok' | 'error' | 'active' }>`
   margin-top: 3px;
   color: ${({ $tone }) =>
     $tone === 'error'
-      ? 'var(--color-danger)'
+      ? 'var(--color-danger-text)'
       : $tone === 'ok'
-        ? '#1d7a3a'
+        ? 'var(--color-success)'
         : $tone === 'active'
           ? 'var(--color-text-secondary)'
           : 'var(--color-text-tertiary)'};
@@ -227,7 +231,7 @@ const ProgressTrack = styled.div`
   height: 4px;
   margin-top: 7px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.07);
+  background: var(--color-pressed-tint);
   overflow: hidden;
 `;
 
@@ -243,7 +247,11 @@ const ProgressFill = styled.div<{ $status: QueueStatus }>`
           ? '45%'
           : '0%'};
   background-color: ${({ $status }) =>
-    $status === 'error' ? 'var(--color-danger)' : $status === 'done' ? '#1d7a3a' : '#0a66ff'};
+    $status === 'error'
+      ? 'var(--color-danger)'
+      : $status === 'done'
+        ? 'var(--color-success)'
+        : 'var(--color-secondary)'};
   background-image: ${({ $status }) =>
     $status === 'uploading' || $status === 'processing'
       ? 'linear-gradient(45deg, rgba(255,255,255,0.28) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.28) 75%, transparent 75%, transparent)'
@@ -309,13 +317,13 @@ const DoneButton = styled.button`
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-accent-contrast);
   font-size: 13.5px;
   font-weight: 650;
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background: #000;
+    background: var(--color-accent-hover);
   }
 
   &:disabled {
@@ -511,7 +519,7 @@ export function UploadModal({
       dataTestId="upload-modal"
     >
       <Intro>
-        Envie até 1 MB por arquivo nos formatos JPEG, PNG, WebP, GIF ou AVIF. <br></br>NÃO MANDE FOTO DA PEÇA! Deus abençoe.
+        NÃO MANDE FOTO DA PEÇA! Deus abençoe.
       </Intro>
 
       {storage.full ? (
@@ -595,7 +603,7 @@ export function UploadModal({
                     {item.status === 'error' ? (
                       <FiAlertCircle size={16} />
                     ) : item.status === 'done' ? (
-                      <FiCheckCircle size={16} color="#1d7a3a" />
+                      <FiCheckCircle size={16} color="var(--color-success)" />
                     ) : (
                       <FiFilePlus size={16} />
                     )}

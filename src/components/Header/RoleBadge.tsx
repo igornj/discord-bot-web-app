@@ -26,9 +26,17 @@ const Badge = styled.span<{ $badge: RoleBadgeValue }>`
   flex: none;
   padding: 2px 9px;
   border-radius: var(--radius-pill);
-  border: 1px solid ${({ $badge }) => ROLE_BADGE_COLORS[$badge].border};
-  background: ${({ $badge }) => ROLE_BADGE_COLORS[$badge].background};
-  color: ${({ $badge }) => ROLE_BADGE_COLORS[$badge].color};
+  border: 1px solid
+    ${({ $badge }) =>
+      $badge === 'UpperClutch'
+        ? 'var(--badge-upperclutch-border)'
+        : 'var(--badge-jorge-border)'};
+  background: ${({ $badge }) =>
+    $badge === 'UpperClutch' ? 'var(--badge-upperclutch-bg)' : 'var(--badge-jorge-bg)'};
+  color: ${({ $badge }) =>
+    $badge === 'UpperClutch'
+      ? 'var(--badge-upperclutch-color)'
+      : 'var(--badge-jorge-color)'};
   font-size: 11.5px;
   font-weight: 700;
   line-height: 1.5;

@@ -47,7 +47,7 @@ export default function NotFound() {
           marginTop: 8,
           borderRadius: 999,
           background: 'var(--color-accent)',
-          color: '#fff',
+          color: 'var(--color-accent-contrast)',
           fontSize: 14,
           fontWeight: 600,
         }}

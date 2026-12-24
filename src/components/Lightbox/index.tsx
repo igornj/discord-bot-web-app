@@ -19,9 +19,13 @@ const Overlay = styled.div`
   z-index: 900;
   display: flex;
   flex-direction: column;
-  background: rgba(12, 12, 15, 0.96);
-  color: #fff;
+  background: var(--lightbox-bg);
+  color: var(--lightbox-text);
   animation: ${fadeIn} 150ms ease-out;
+
+  *:focus-visible {
+    outline-color: var(--lightbox-focus);
+  }
 `;
 
 const TopBar = styled.div`
@@ -31,7 +35,7 @@ const TopBar = styled.div`
   justify-content: space-between;
   gap: 12px;
   padding: 14px 18px;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--lightbox-text-secondary);
   font-size: 13px;
 `;
 
@@ -54,13 +58,14 @@ const CircleButton = styled.button<{ $large?: boolean }>`
   height: ${({ $large }) => ($large ? '44px' : '38px')};
   border: 0;
   border-radius: 50%;
-  background: ${({ $large }) => ($large ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.1)')};
-  color: #fff;
+  background: ${({ $large }) =>
+    $large ? 'var(--lightbox-button-bg)' : 'var(--lightbox-button-bg-active)'};
+  color: var(--lightbox-text);
   cursor: pointer;
   transition: background 140ms ease, opacity 140ms ease;
 
   &:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.22);
+    background: var(--lightbox-button-bg-hover);
   }
 
   &:disabled {
@@ -88,7 +93,7 @@ const Image = styled.img`
   max-height: 100%;
   object-fit: contain;
   border-radius: 4px;
-  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--lightbox-image-shadow);
   user-select: none;
 `;
 
@@ -97,7 +102,7 @@ const StageMessage = styled.div`
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--lightbox-text-secondary);
   font-size: 14px;
   text-align: center;
 `;
@@ -115,13 +120,13 @@ const NavButton = styled.button<{ $side: 'left' | 'right' }>`
   justify-content: center;
   border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  background: var(--lightbox-button-bg);
+  color: var(--lightbox-text);
   cursor: pointer;
   transition: background 140ms ease, opacity 140ms ease;
 
   &:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.24);
+    background: var(--lightbox-button-bg-hover);
   }
 
   &:disabled {
@@ -133,14 +138,14 @@ const NavButton = styled.button<{ $side: 'left' | 'right' }>`
     width: 38px;
     height: 38px;
     ${({ $side }) => ($side === 'left' ? 'left: 8px;' : 'right: 8px;')};
-    background: rgba(0, 0, 0, 0.45);
+    background: var(--lightbox-scrim);
   }
 `;
 
 const InfoPanel = styled.div`
   flex: none;
   padding: 14px 22px 18px;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
+  background: linear-gradient(to top, var(--lightbox-scrim), var(--lightbox-scrim-end));
 `;
 
 const InfoInner = styled.div`
@@ -167,7 +172,7 @@ const Title = styled.h2`
 
 const Byline = styled.p`
   margin-top: 2px;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--lightbox-text-secondary);
   font-size: 13px;
 `;
 
@@ -176,7 +181,7 @@ const Meta = styled.dl`
   flex-wrap: wrap;
   gap: 6px 18px;
   margin: 10px 0 0;
-  color: rgba(255, 255, 255, 0.68);
+  color: var(--lightbox-text-secondary);
   font-size: 12px;
 
   div {
@@ -185,7 +190,7 @@ const Meta = styled.dl`
   }
 
   dt {
-    color: rgba(255, 255, 255, 0.46);
+    color: var(--lightbox-text-tertiary);
   }
 
   dd {
@@ -208,14 +213,14 @@ const ActionLink = styled.a`
   min-height: 38px;
   padding: 0 15px;
   border-radius: var(--radius-pill);
-  background: #fff;
-  color: #1d1d1f;
+  background: var(--lightbox-action-bg);
+  color: var(--lightbox-action-text);
   font-size: 13px;
   font-weight: 650;
   transition: background 140ms ease;
 
   &:hover {
-    background: #e9e9ed;
+    background: var(--lightbox-action-hover);
   }
 `;
 
@@ -225,19 +230,19 @@ const DeleteButton = styled.button`
   gap: 7px;
   min-height: 38px;
   padding: 0 15px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid var(--lightbox-border);
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffb4b4;
+  background: var(--lightbox-button-bg-active);
+  color: var(--lightbox-danger-text);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition: background 140ms ease, border-color 140ms ease;
 
   &:hover {
-    background: rgba(198, 40, 40, 0.35);
-    border-color: rgba(255, 180, 180, 0.5);
-    color: #fff;
+    background: var(--lightbox-danger-bg);
+    border-color: var(--lightbox-danger-border);
+    color: var(--lightbox-text);
   }
 `;
 

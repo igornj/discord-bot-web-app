@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import styled from 'styled-components';
 
 import { LoginForm } from '@/app/login/LoginForm';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { getCurrentEligibleUser } from '@/lib/auth/require-user';
 
 export const metadata: Metadata = {
@@ -12,26 +13,25 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 const Page = styled.main`
+  position: relative;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background:
-    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.95), transparent 42%),
-    radial-gradient(circle at 85% 90%, rgba(214, 219, 232, 0.7), transparent 45%),
-    var(--color-bg);
+  background: var(--color-bg);
+`;
+
+const ThemeCorner = styled.div`
+  position: absolute;
+  top: 14px;
+  right: 14px;
 `;
 
 const Card = styled.section`
   width: 100%;
   max-width: 390px;
-  padding: 38px 32px 34px;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid var(--color-border-soft);
-  box-shadow: var(--shadow-md);
-  backdrop-filter: blur(16px);
+  padding: 16px 8px;
   text-align: center;
 `;
 
@@ -44,7 +44,7 @@ const Mark = styled.div`
   justify-content: center;
   border-radius: 16px;
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-accent-contrast);
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -94,13 +94,16 @@ export default async function LoginPage({
 
   return (
     <Page>
+      <ThemeCorner>
+        <ThemeToggle />
+      </ThemeCorner>
       <Card>
         <Mark aria-hidden="true">UM</Mark>
         <Title>Upper Moments</Title>
         <Subtitle>As fotos do servidor, reunidas em uma galeria só sua.</Subtitle>
         <LoginForm />
         {errorMessage && (
-          <p role="alert" style={{ marginTop: 16, color: 'var(--color-danger)', fontSize: 13 }}>
+          <p role="alert" style={{ marginTop: 16, color: 'var(--color-danger-text)', fontSize: 13 }}>
             {errorMessage}
           </p>
         )}

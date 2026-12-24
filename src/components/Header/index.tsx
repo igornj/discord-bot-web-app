@@ -8,6 +8,7 @@ import { toast } from 'react-toastify';
 import styled from 'styled-components';
 
 import { UserIdentity } from '@/components/Header/UserIdentity';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { apiFetch, getErrorMessage } from '@/lib/http/client';
 import { formatMiB } from '@/lib/format';
 import type { MeUser, StorageSnapshot } from '@/types/api';
@@ -16,7 +17,7 @@ const HeaderBar = styled.header`
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(245, 245, 247, 0.82);
+  background: var(--color-header-bg);
   backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--color-border-soft);
 `;
@@ -56,7 +57,7 @@ const BrandMark = styled.span`
   height: 28px;
   border-radius: 9px;
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-accent-contrast);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -90,19 +91,19 @@ const StoragePill = styled.div<{ $state: 'normal' | 'warning' | 'full' }>`
   border: 1px solid
     ${({ $state }) =>
       $state === 'full'
-        ? 'rgba(198, 40, 40, 0.32)'
+        ? 'var(--color-danger-border)'
         : $state === 'warning'
-          ? 'rgba(154, 103, 0, 0.32)'
+          ? 'var(--color-warning-border)'
           : 'var(--color-border-soft)'};
   background: ${({ $state }) =>
     $state === 'full'
       ? 'var(--color-danger-bg)'
       : $state === 'warning'
         ? 'var(--color-warning-bg)'
-        : 'rgba(255, 255, 255, 0.7)'};
+        : 'var(--color-surface-translucent)'};
   color: ${({ $state }) =>
     $state === 'full'
-      ? 'var(--color-danger)'
+      ? 'var(--color-danger-text)'
       : $state === 'warning'
         ? 'var(--color-warning)'
         : 'var(--color-text-secondary)'};
@@ -118,7 +119,7 @@ const StoragePill = styled.div<{ $state: 'normal' | 'warning' | 'full' }>`
 const StorageTrack = styled.span`
   height: 3px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--color-pressed-tint);
   overflow: hidden;
 `;
 
@@ -131,7 +132,7 @@ const StorageFill = styled.span<{ $percent: number; $state: 'normal' | 'warning'
     $state === 'full'
       ? 'var(--color-danger)'
       : $state === 'warning'
-        ? '#d99a00'
+        ? 'var(--color-warning)'
         : 'var(--color-text)'};
 `;
 
@@ -148,7 +149,7 @@ const GhostLink = styled(Link)`
   transition: background 140ms ease, color 140ms ease;
 
   &:hover {
-    background: rgba(0, 0, 0, 0.05);
+    background: var(--color-hover-tint);
     color: var(--color-text);
   }
 
@@ -170,7 +171,7 @@ const UploadButton = styled.button`
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-accent-contrast);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -178,7 +179,7 @@ const UploadButton = styled.button`
   transition: background 140ms ease, opacity 140ms ease;
 
   &:hover:not(:disabled) {
-    background: #000;
+    background: var(--color-accent-hover);
   }
 
   &:disabled {
@@ -210,7 +211,7 @@ const IconButton = styled.button`
   transition: background 140ms ease, color 140ms ease;
 
   &:hover:not(:disabled) {
-    background: rgba(0, 0, 0, 0.06);
+    background: var(--color-hover-tint);
     color: var(--color-text);
   }
 
@@ -306,6 +307,8 @@ export function AppHeader({ user, storage, onUploadClick, showUpload = true }: A
               <StorageFill $percent={percent} $state={storageState} />
             </StorageTrack>
           </StoragePill>
+
+          <ThemeToggle />
 
           <UserIdentity user={user} />
 

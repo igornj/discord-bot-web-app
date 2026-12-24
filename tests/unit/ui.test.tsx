@@ -2,9 +2,12 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { GalleryGrid } from '@/components/Gallery/GalleryGrid';
+import { AppHeader } from '@/components/Header';
 import { RoleBadge, ROLE_BADGE_COLORS } from '@/components/Header/RoleBadge';
 import { UserIdentity } from '@/components/Header/UserIdentity';
 import { Lightbox } from '@/components/Lightbox';
+import { ThemeProvider } from '@/components/ThemeProvider';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import type { MeUser, StorageSnapshot } from '@/types/api';
 
 import { makeGalleryImage } from '../helpers';
@@ -222,33 +225,63 @@ describe('Lightbox', () => {
 
 describe('AppHeader', () => {
   it('mostra link do arquivo apenas para Jorge e badge único', async () => {
-    const { AppHeader } = await import('@/components/Header');
-
     const { rerender } = render(
-      <AppHeader user={memberUser} storage={storage} showUpload={false} />,
+      <ThemeProvider>
+        <AppHeader user={memberUser} storage={storage} showUpload={false} />
+      </ThemeProvider>,
     );
     expect(screen.queryByRole('link', { name: /Arquivo/ })).not.toBeInTheDocument();
     expect(screen.getAllByTestId('role-badge')).toHaveLength(1);
     expect(screen.getByTestId('role-badge')).toHaveTextContent('UpperClutch');
 
-    rerender(<AppHeader user={adminUser} storage={storage} showUpload={false} />);
+    rerender(
+      <ThemeProvider>
+        <AppHeader user={adminUser} storage={storage} showUpload={false} />
+      </ThemeProvider>,
+    );
     expect(screen.getByRole('link', { name: /Arquivo/ })).toHaveAttribute('href', '/arquivo');
     expect(screen.getAllByTestId('role-badge')).toHaveLength(1);
     expect(screen.getByTestId('role-badge')).toHaveTextContent('Jorge');
   });
 
   it('desabilita upload quando o teto está cheio', async () => {
-    const { AppHeader } = await import('@/components/Header');
     const onUploadClick = vi.fn();
     render(
-      <AppHeader
-        user={memberUser}
-        storage={{ ...storage, full: true, warning: true }}
-        onUploadClick={onUploadClick}
-        showUpload
-      />,
+      <ThemeProvider>
+        <AppHeader
+          user={memberUser}
+          storage={{ ...storage, full: true, warning: true }}
+          onUploadClick={onUploadClick}
+          showUpload
+        />
+      </ThemeProvider>,
     );
     const button = screen.getByRole('button', { name: /Enviar imagens/ });
     expect(button).toBeDisabled();
+  });
+});
+
+describe('ThemeToggle', () => {
+  it('alterna o tema, persiste a preferência e atualiza os atributos', () => {
+    window.localStorage.removeItem('upper-moments-theme');
+    render(
+      <ThemeProvider>
+        <ThemeToggle />
+      </ThemeProvider>,
+    );
+
+    const toggle = screen.getByTestId('theme-toggle');
+    expect(toggle).toHaveAttribute('aria-label', 'Ativar tema escuro');
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-label', 'Ativar tema claro');
+    expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    expect(window.localStorage.getItem('upper-moments-theme')).toBe('dark');
+    expect(document.documentElement.dataset.theme).toBe('dark');
+
+    fireEvent.click(toggle);
+    expect(window.localStorage.getItem('upper-moments-theme')).toBe('light');
+    expect(document.documentElement.dataset.theme).toBe('light');
   });
 });

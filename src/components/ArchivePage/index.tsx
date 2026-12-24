@@ -78,7 +78,7 @@ const ArchivePill = styled.div`
   padding: 8px 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border-soft);
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--color-surface-translucent);
   color: var(--color-text-secondary);
   font-size: 12.5px;
   font-weight: 600;
@@ -117,7 +117,7 @@ const Preview = styled.a`
   justify-content: center;
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: #e9e9ed;
+  background: var(--color-thumb-bg);
   overflow: hidden;
 
   img {
@@ -206,7 +206,7 @@ const ActionButton = styled.button<{ $variant: 'neutral' | 'primary' | 'danger' 
   border: 1px solid
     ${({ $variant }) =>
       $variant === 'danger'
-        ? 'rgba(198, 40, 40, 0.32)'
+        ? 'var(--color-danger-border)'
         : $variant === 'primary'
           ? 'transparent'
           : 'var(--color-border)'};
@@ -217,7 +217,11 @@ const ActionButton = styled.button<{ $variant: 'neutral' | 'primary' | 'danger' 
         ? 'var(--color-accent)'
         : 'var(--color-surface)'};
   color: ${({ $variant }) =>
-    $variant === 'danger' ? 'var(--color-danger)' : $variant === 'primary' ? '#fff' : 'var(--color-text)'};
+    $variant === 'danger'
+      ? 'var(--color-danger-text)'
+      : $variant === 'primary'
+        ? 'var(--color-accent-contrast)'
+        : 'var(--color-text)'};
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -226,12 +230,12 @@ const ActionButton = styled.button<{ $variant: 'neutral' | 'primary' | 'danger' 
   &:hover:not(:disabled) {
     background: ${({ $variant }) =>
       $variant === 'danger'
-        ? '#f9dada'
+        ? 'var(--color-danger-bg)'
         : $variant === 'primary'
-          ? '#000'
+          ? 'var(--color-accent-hover)'
           : 'var(--color-bg)'};
     border-color: ${({ $variant }) =>
-      $variant === 'danger' ? 'rgba(198, 40, 40, 0.5)' : undefined};
+      $variant === 'danger' ? 'var(--color-danger)' : undefined};
   }
 
   &:disabled {
@@ -249,7 +253,7 @@ const StateCard = styled.section`
   padding: 64px 24px;
   border-radius: var(--radius-lg);
   border: 1px dashed var(--color-border);
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--color-surface-translucent);
   text-align: center;
 `;
 
@@ -293,7 +297,7 @@ const InlineError = styled.div`
   padding: 12px 16px;
   border-radius: 12px;
   background: var(--color-danger-bg);
-  color: var(--color-danger);
+  color: var(--color-danger-text);
   font-size: 13.5px;
 `;
 
@@ -357,13 +361,15 @@ const DialogButton = styled.button<{ $danger?: boolean }>`
   border-radius: var(--radius-pill);
   border: 1px solid ${({ $danger }) => ($danger ? 'transparent' : 'var(--color-border)')};
   background: ${({ $danger }) => ($danger ? 'var(--color-danger)' : 'var(--color-surface)')};
-  color: ${({ $danger }) => ($danger ? '#fff' : 'var(--color-text)')};
+  color: ${({ $danger }) =>
+    $danger ? 'var(--color-on-danger)' : 'var(--color-text)'};
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background: ${({ $danger }) => ($danger ? '#a51f1f' : 'var(--color-bg)')};
+    background: ${({ $danger }) =>
+      $danger ? 'var(--color-danger-hover)' : 'var(--color-bg)'};
   }
 
   &:disabled {

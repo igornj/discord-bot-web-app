@@ -22,7 +22,7 @@ const Backdrop = styled.div`
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(15, 15, 18, 0.48);
+  background: var(--color-overlay);
   backdrop-filter: blur(6px);
   animation: ${fadeIn} 160ms ease-out;
 
@@ -79,7 +79,7 @@ const CloseButton = styled.button`
   transition: background 140ms ease, color 140ms ease;
 
   &:hover:not(:disabled) {
-    background: #e2e2e7;
+    background: var(--color-pressed-tint);
     color: var(--color-text);
   }
 
