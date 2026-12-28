@@ -6,7 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react';
 
@@ -23,6 +23,8 @@ import {
   type ThemePreference,
 } from '@/lib/theme/theme';
 
+const THEME_CHANGE_EVENT = 'upper-moments-theme-change';
+
 export interface ThemeContextValue {
   preference: ThemePreference;
   theme: ThemeMode;
@@ -32,64 +34,68 @@ export interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
+function subscribePreference(onStoreChange: () => void): () => void {
+  function handleStorage(event: StorageEvent) {
+    if (event.key === null || event.key === THEME_STORAGE_KEY) {
+      onStoreChange();
+    }
+  }
+  window.addEventListener('storage', handleStorage);
+  window.addEventListener(THEME_CHANGE_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener('storage', handleStorage);
+    window.removeEventListener(THEME_CHANGE_EVENT, onStoreChange);
+  };
+}
+
+function subscribeSystem(onStoreChange: () => void): () => void {
+  if (typeof window.matchMedia !== 'function') return () => undefined;
+  const media = window.matchMedia(THEME_MEDIA_QUERY);
+  if (typeof media.addEventListener === 'function') {
+    media.addEventListener('change', onStoreChange);
+    return () => media.removeEventListener('change', onStoreChange);
+  }
+  // Compatibilidade com Safari antigo.
+  media.addListener(onStoreChange);
+  return () => media.removeListener(onStoreChange);
+}
+
+function getServerPreference(): ThemePreference {
+  return 'system';
+}
+
+function getServerSystemTheme(): ThemeMode {
+  return 'light';
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  // No servidor e no primeiro render do cliente assumimos o tema claro; o script
-  // inline já aplicou o tema correto no <html> antes da hidratação.
-  const [preference, setPreferenceState] = useState<ThemePreference>('system');
-  const [systemTheme, setSystemTheme] = useState<ThemeMode>('light');
-  const [mounted, setMounted] = useState(false);
+  // O script inline no <head> já aplicou o tema correto no <html> antes da
+  // hidratação; no servidor (e durante a hidratação) usamos o tema claro.
+  const preference = useSyncExternalStore(
+    subscribePreference,
+    readStoredPreference,
+    getServerPreference,
+  );
+  const systemTheme = useSyncExternalStore(
+    subscribeSystem,
+    getSystemTheme,
+    getServerSystemTheme,
+  );
+  const theme = resolveTheme(preference, systemTheme);
 
   useEffect(() => {
-    setPreferenceState(readStoredPreference());
-    setSystemTheme(getSystemTheme());
-    setMounted(true);
-
-    if (typeof window.matchMedia !== 'function') return;
-    const media = window.matchMedia(THEME_MEDIA_QUERY);
-    const handleChange = (event: MediaQueryListEvent) => {
-      setSystemTheme(event.matches ? 'dark' : 'light');
-    };
-
-    if (typeof media.addEventListener === 'function') {
-      media.addEventListener('change', handleChange);
-      return () => media.removeEventListener('change', handleChange);
-    }
-    // Compatibilidade com Safari antigo.
-    media.addListener(handleChange);
-    return () => media.removeListener(handleChange);
-  }, []);
-
-  useEffect(() => {
-    function handleStorage(event: StorageEvent) {
-      if (event.key === null || event.key === THEME_STORAGE_KEY) {
-        setPreferenceState(readStoredPreference());
-      }
-    }
-    window.addEventListener('storage', handleStorage);
-    return () => window.removeEventListener('storage', handleStorage);
-  }, []);
-
-  const theme = mounted ? resolveTheme(preference, systemTheme) : 'light';
-
-  useEffect(() => {
-    if (!mounted) return;
     applyThemeToDocument(theme);
     updateThemeColorMeta(theme);
-  }, [mounted, theme]);
+  }, [theme]);
 
   const setPreference = useCallback((next: ThemePreference) => {
-    setPreferenceState(next);
     writeStoredPreference(next);
-    if (next !== 'system') {
-      applyThemeToDocument(next);
-      updateThemeColorMeta(next);
-    }
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   }, []);
 
   const toggleTheme = useCallback(() => {
-    const current = mounted ? resolveTheme(preference, systemTheme) : 'light';
-    setPreference(current === 'dark' ? 'light' : 'dark');
-  }, [mounted, preference, systemTheme, setPreference]);
+    setPreference(theme === 'dark' ? 'light' : 'dark');
+  }, [theme, setPreference]);
 
   const value = useMemo<ThemeContextValue>(
     () => ({ preference, theme, setPreference, toggleTheme }),
