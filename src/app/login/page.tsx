@@ -35,19 +35,13 @@ const Card = styled.section`
   text-align: center;
 `;
 
-const Mark = styled.div`
+const Mark = styled.img`
+  display: block;
   width: 54px;
   height: 54px;
   margin: 0 auto 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 16px;
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  border-radius: 50%;
+  object-fit: contain;
   box-shadow: var(--shadow-sm);
 `;
 
@@ -98,7 +92,13 @@ export default async function LoginPage({
         <ThemeToggle />
       </ThemeCorner>
       <Card>
-        <Mark aria-hidden="true">UM</Mark>
+        <Mark
+          src="/images/logo.png"
+          alt=""
+          width={54}
+          height={54}
+          aria-hidden="true"
+        />
         <Title>Upper Moments</Title>
         <Subtitle>As fotos do servidor, reunidas em uma galeria só sua.</Subtitle>
         <LoginForm />

@@ -49,18 +49,13 @@ const Brand = styled(Link)`
   color: var(--color-text);
 `;
 
-const BrandMark = styled.span`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+const BrandMark = styled.img`
+  display: block;
   width: 28px;
   height: 28px;
-  border-radius: 9px;
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  flex: none;
+  border-radius: 50%;
+  object-fit: contain;
 
   @media (max-width: 480px) {
     width: 26px;
@@ -262,7 +257,13 @@ export function AppHeader({ user, storage, onUploadClick, showUpload = true }: A
     <HeaderBar>
       <Inner>
         <Brand href="/" aria-label="Upper Moments — ir para a galeria">
-          <BrandMark aria-hidden="true">UM</BrandMark>
+          <BrandMark
+            src="/images/logo.png"
+            alt=""
+            width={28}
+            height={28}
+            aria-hidden="true"
+          />
           <BrandText>Upper Moments</BrandText>
         </Brand>
 
